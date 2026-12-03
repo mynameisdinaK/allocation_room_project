@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 package ui.ui;
+=======
+package ui;
+>>>>>>> a961bc405540240b200f4c5d0be847a52413871f
 
 import algorithm.AffectationNaive;
 import algorithm.Jalousie;
