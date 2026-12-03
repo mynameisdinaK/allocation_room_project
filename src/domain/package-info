@@ -1,0 +1,6 @@
+/**
+ * Contient les classes necessitant aucun calcul: le groupe, les personnes, leurs préférences
+ * et l'affectation des chambres. Aucun calcul ici.
+ * @author Dina
+ */
+package domain;

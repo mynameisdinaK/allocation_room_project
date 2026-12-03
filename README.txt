@@ -8,7 +8,7 @@
 ├── src/
 │   ├── AllocationRoom.java  point d'entrée
 │   ├── domain/              classes métier
-│   ├── algorithm/           coeur de l'algorithme
+│   ├── algorithm/           cour de l'algorithme
 │   └── ui/                  menus et lecture au clavier
 └── test/
     ├── RunTest.java         test d'intégration (programme complet)
