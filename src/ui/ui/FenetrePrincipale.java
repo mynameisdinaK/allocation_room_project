@@ -1,13 +1,12 @@
 package ui.ui;
 
-
-
 import algorithm.AffectationNaive;
 import algorithm.Jalousie;
 import domain.*;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,8 +65,16 @@ public class FenetrePrincipale extends JFrame {
 
         boutonAccueil.addActionListener(e -> menu.show(panneauContenu, "accueil"));
         boutonGroupe.addActionListener(e -> menu.show(panneauContenu, "groupe"));
-        boutonAffectation.addActionListener(e -> { lancerAffectation(); menu.show(panneauContenu, "affect"); });
         boutonResultats.addActionListener(e -> { rafraichirResultats(); menu.show(panneauContenu, "resultat"); });
+        boutonAffectation.addActionListener(e -> {
+            if (affectationCourante == null) {
+                calculerAffectation();
+            }
+            if (affectationCourante != null) {
+                lancerAffectation();
+                menu.show(panneauContenu, "affect");
+            }
+        });
 
         panneauContenu.add(creerPageAccueil(), "accueil");
         panneauContenu.add(creerPageGroupe(), "groupe");
@@ -80,6 +87,26 @@ public class FenetrePrincipale extends JFrame {
         activerBoutons(false);
         menu.show(panneauContenu, "accueil");
     }
+
+    /**
+     * Calcule l'affectation de départ (affectation naïve) du groupe courant et la range dans {@code affectationCourante}.
+     * @author Dina
+     */
+private void calculerAffectation() {
+    Map<Personne, PreferencesIssue> problemes;
+
+    try {
+        problemes = groupe.verifierPreferences();
+        if (!problemes.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Certaines préférences sont incomplètes ou invalides.", "Erreur", JOptionPane.ERROR_MESSAGE);
+            menu.show(panneauContenu, "groupe");
+        } else {
+            affectationCourante = AffectationNaive.affectationNaive(groupe.getPersonnes());
+        }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+    }
+}
 
     /**
      * Crée et configure un bouton pour le menu latéral.
@@ -302,6 +329,7 @@ public class FenetrePrincipale extends JFrame {
                         autre.getPersonnesNonAimees().remove(p);
                     }
                 }
+                affectationCourante = null;
                 dialog.dispose();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(dialog, "Erreur de saisie : " + ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -338,16 +366,7 @@ public class FenetrePrincipale extends JFrame {
      * @author Anis
      */
     private void lancerAffectation() {
-        if (groupe == null) return;
         try {
-            Map<Personne, PreferencesIssue> probs = groupe.verifierPreferences();
-            if (!probs.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Certaines préférences sont incomplètes ou invalides.", "Erreur", JOptionPane.ERROR_MESSAGE);
-                menu.show(panneauContenu, "groupe");
-                return;
-            }
-
-            affectationCourante = AffectationNaive.affectationNaive(groupe.getPersonnes());
             panelAffectation.removeAll();
 
             int cout = Jalousie.calculerCout(groupe.getPersonnes(), affectationCourante);

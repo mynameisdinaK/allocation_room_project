@@ -62,6 +62,22 @@ public class Groupe {
         p2.ajoutePersonneNonAime(p1);
     }
 
+    //NOTE: nouvelle methode, a retirer??
+    /** 
+ * Retire la relation « ne s'aiment pas » entre deux personnes
+ *
+ * @param p1 la première personne de la relation
+ * @param p2 la seconde personne de la relation
+ * @throws IllegalArgumentException si p1 ou p2 n'existe pas dans le groupe
+ */
+public void retirerRelation(Personne p1, Personne p2) {
+    if (!personnes.contains(p1) || !personnes.contains(p2)) {
+        throw new IllegalArgumentException(p1 + " ou alors " + p2 + " n'existent pas dans ce groupe");
+    }
+    p1.getPersonnesNonAimees().remove(p2);
+    p2.getPersonnesNonAimees().remove(p1);
+}
+
     /**
      *Met à jour les préférences d'une personne
      *
